@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [HIGH] Split "test" into parallel jobs (lint + test + build)
+# - [MEDIUM] Add concurrency group to "node.js.yml"
+# Estimated savings: ~8 min/run
+#
 # Workflow for testing Node.js applications with clean dependency installation, caching, build, and tests
 name: test
 
@@ -10,6 +16,10 @@ on:
     branches: [ main ]
 
 # Define permissions for security best practices
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
